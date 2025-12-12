@@ -15,6 +15,9 @@ A lightweight, cross-platform system tray application that loops audio files in 
 - **Auto-Start** - Option to launch automatically when your system starts
 - **Cross-Platform** - Works on Windows, macOS, and Linux
 
+## Extras
+- `resources/keep_awake_19kHz.wav` - A 19 kHz tone used to silently keep bluetooth speakers awake.
+
 ## Installation
 
 ### Prerequisites
