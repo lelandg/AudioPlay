@@ -16,16 +16,13 @@ class AudioPlayer(QObject):
         self._player = QMediaPlayer()
         self._player.setAudioOutput(self._audio_output)
 
-        self._player.mediaStatusChanged.connect(self._on_status_changed)
+        # Use Qt6's native looping instead of manual EndOfMedia handling
+        # This avoids resource leaks from repeated play() calls
+        self._player.setLoops(QMediaPlayer.Loops.Infinite)
+
         self._player.playbackStateChanged.connect(self._on_playback_state_changed)
 
         self._current_file: str = ""
-
-    def _on_status_changed(self, status: QMediaPlayer.MediaStatus) -> None:
-        """Restart playback when media ends (loop)."""
-        if status == QMediaPlayer.MediaStatus.EndOfMedia:
-            self._player.setPosition(0)
-            self._player.play()
 
     def _on_playback_state_changed(self, state: QMediaPlayer.PlaybackState) -> None:
         """Emit signal when playback state changes."""
